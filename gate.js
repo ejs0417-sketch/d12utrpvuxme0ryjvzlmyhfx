@@ -30,7 +30,7 @@ async function handoff(key, manifest) {
     sw.postMessage({ type: 'key', raw, manifest }, [ch.port2]);
   });
   try { sessionStorage.setItem(SK, b64(raw)); } catch {}
-  location.replace('v/' + location.hash);
+  location.replace('v/' + location.search + location.hash);  // ?tv=1 같은 보기 설정도 그대로 전달
 }
 async function unlockWith(key) {
   const manifest = await decryptManifest(key);   // 코드가 틀리면 여기서 실패 (GCM 인증)

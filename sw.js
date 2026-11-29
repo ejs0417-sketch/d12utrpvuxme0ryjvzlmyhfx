@@ -42,7 +42,7 @@ async function serve(e, url) {
   if (sub === '' || sub.endsWith('/')) sub += 'index.html';
   if (sub.startsWith('vendor/')) return fetch(BASE + sub);
   if (!KEY && !(await keyFromClient(e.clientId))) {
-    if (e.request.mode === 'navigate') return Response.redirect(BASE + url.hash, 302);
+    if (e.request.mode === 'navigate') return Response.redirect(BASE + url.search + url.hash, 302);
     return new Response('locked', { status: 403 });
   }
   if (!MAN) MAN = await loadManifest();
